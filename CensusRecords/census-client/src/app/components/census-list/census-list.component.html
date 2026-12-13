@@ -1,0 +1,32 @@
+<div class="census-list">
+    <h2>Census Records</h2>
+    <button (click)="addCensus()">Add Census Record</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Number of People in Household</th>
+                <th>Census Year</th>
+                <th>Census Taker</th>
+                <th>City</th>
+                <th>State</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let census of censusRecords">
+                <td>{{ census.year }}</td>
+                <td>{{ census.censusTaker }}</td>
+                <td>{{ census.householdSize }}</td>
+                <td>{{ census.city }}</td>
+                <td>{{ census.state }}</td>
+                <td>
+                    <button (click)="editCensus(census._id!)">Edit</button>
+                    <button (click)="deleteCensus(census._id!)">Delete</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <p *ngIf="censusRecords.length === 0">No census records found.</p>
+</div>
